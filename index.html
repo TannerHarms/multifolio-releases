@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multifolio</title>
+<meta name="description" content="Multifolio: professional data visualization, fully interactive. Coming soon for Windows.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root { --bg: #f6f2ec; --ink: #2a2526; --muted: #6d6265; --accent: #9e2a3a; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1d1a1b; --ink: #efe8e3; --muted: #b3a7a9; --accent: #e0798a; } }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
+main { text-align: center; max-width: 34rem; }
+img { width: 112px; height: 112px; }
+h1 { font: 600 2.4rem/1.1 Georgia, "Iowan Old Style", serif; margin: 18px 0 8px; }
+p { margin: 0; color: var(--muted); }
+.soon { margin-top: 18px; color: var(--accent); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: .8rem; }
+</style>
+</head>
+<body>
+<main>
+  <picture>
+    <source srcset="mark-dark.svg" media="(prefers-color-scheme: dark)">
+    <img src="mark-light.svg" alt="The Multifolio rose" width="112" height="112">
+  </picture>
+  <h1>Multifolio</h1>
+  <p>Professional data visualization, fully interactive.</p>
+  <p class="soon">Coming soon for Windows</p>
+</main>
+</body>
+</html>
