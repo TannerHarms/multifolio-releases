@@ -1,32 +1,503 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Multifolio</title>
-<meta name="description" content="Multifolio: professional data visualization, fully interactive. Coming soon for Windows.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>
-:root { --bg: #f6f2ec; --ink: #2a2526; --muted: #6d6265; --accent: #9e2a3a; }
-@media (prefers-color-scheme: dark) { :root { --bg: #1d1a1b; --ink: #efe8e3; --muted: #b3a7a9; --accent: #e0798a; } }
-html, body { height: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
-main { text-align: center; max-width: 34rem; }
-img { width: 112px; height: 112px; }
-h1 { font: 600 2.4rem/1.1 Georgia, "Iowan Old Style", serif; margin: 18px 0 8px; }
-p { margin: 0; color: var(--muted); }
-.soon { margin-top: 18px; color: var(--accent); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: .8rem; }
-</style>
-</head>
-<body>
-<main>
-  <picture>
-    <source srcset="mark-dark.svg" media="(prefers-color-scheme: dark)">
-    <img src="mark-light.svg" alt="The Multifolio rose" width="112" height="112">
-  </picture>
-  <h1>Multifolio</h1>
-  <p>Professional data visualization, fully interactive.</p>
-  <p class="soon">Coming soon for Windows</p>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="multifolio-platforms" content="windows linux" />
+    <meta name="multifolio-release" content="pending" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <script>
+      // The theme before first paint: the visitor's choice, else the system's.
+      try {
+        var t = localStorage.getItem("multifolio-site-theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+      // The download page's "You have …" notice: its room before first paint, so nothing moves.
+      
+    </script>
+    <!-- Without a script the footer's star cannot open its verse, so the verse is shown. -->
+    <noscript><style>.verse[hidden]{display:block!important}.star{cursor:default}</style></noscript>
+
+    <title>Multifolio: interactive data visualization and analysis</title>
+    <!-- Without a script the hero's poster shows at once (src/stage.css holds it back where the dots may form). -->
+    <noscript><style>.hero [data-hero-poster]{opacity:1!important;animation:none!important}</style></noscript>
+    <meta name="description" content="Multifolio is a free desktop app for interactive data visualization and analysis: linked charts, statistics and publication figures for experiments, simulations, measurements and accounts. It runs entirely on your own computer. Version 0.1.0 for Windows and Linux is almost ready to download; macOS is coming." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Multifolio" />
+    <meta property="og:title" content="Multifolio: interactive data visualization and analysis" />
+    <meta property="og:description" content="Multifolio is a free desktop app for interactive data visualization and analysis: linked charts, statistics and publication figures for experiments, simulations, measurements and accounts. It runs entirely on your own computer. Version 0.1.0 for Windows and Linux is almost ready to download; macOS is coming." />
+    <meta property="og:url" content="https://multifoliodata.com/" />
+    <meta property="og:image" content="https://multifoliodata.com/images/social.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Multifolio with linked views of a fatigue test: a stress-life chart with one stress level selected, a Weibull plot and a table of the stress levels." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Multifolio: interactive data visualization and analysis" />
+    <meta name="twitter:description" content="Multifolio is a free desktop app for interactive data visualization and analysis: linked charts, statistics and publication figures for experiments, simulations, measurements and accounts. It runs entirely on your own computer. Version 0.1.0 for Windows and Linux is almost ready to download; macOS is coming." />
+    <meta name="twitter:image" content="https://multifoliodata.com/images/social.jpg" />
+    <meta name="twitter:image:alt" content="Multifolio with linked views of a fatigue test: a stress-life chart with one stress level selected, a Weibull plot and a table of the stress levels." />
+    <script type="module" crossorigin src="./assets/main-BtKQgVys.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-CsdePHCQ.css">
+  </head>
+  <body data-page="index" data-circuit>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="index.html" aria-label="Multifolio home">
+          <img class="brand-mark only-light" src="./images/mark-light.svg" alt="" width="32" height="32" />
+          <img class="brand-mark only-dark" src="./images/mark-dark.svg" alt="" width="32" height="32" />
+          <span class="brand-name">Multifolio</span>
+        </a>
+        <nav class="site-nav" aria-label="Main"><a href="tour.html">Tour</a><a href="download.html">Download</a><a href="download.html#serve">In a browser</a><a href="download.html#agents">For agents</a><a href="feedback.html">Feedback</a></nav>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" aria-label="Theme: system" title="Theme: system" data-theme-toggle>
+            <svg class="i-system" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3.75a8.25 8.25 0 0 0 0 16.5Z" /><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+            <svg class="i-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></svg>
+            <svg class="i-dark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+          </button>
+          <a class="btn btn-primary btn-small" href="download.html" data-download-primary>Download</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero stage" id="top">
+        <div class="stage-art">
+          <img data-hero-poster src="./images/hero-rose.webp" alt="The Multifolio Rose drawn as 26,000 dots in ten colors, from crimson to bone, on charcoal." width="1492" height="1492" fetchpriority="high" />
+          <canvas data-hero-canvas aria-hidden="true" hidden></canvas>
+        </div>
+        <div class="wrap">
+          <div class="hero-copy">
+            <p class="eyebrow">Version 0.1.0 for Windows and Linux · Almost ready</p>
+            <h1 data-lit>Professional data visualization, fully interactive</h1>
+            <p class="lead">Multifolio is a free desktop app for data from experiments, simulations, measurements and accounts. Select records in one chart and every other chart marks them. Fit, compare and summarize what you find, then export it as a publication figure. Everything runs on your own computer.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary btn-large" href="download.html" data-download-primary>Download</a>
+              <a class="btn btn-ghost btn-large" href="#workflow">Watch the workflow</a>
+            </div>
+            <p class="platforms">Free to use (Multifolio License 1.0) · No account · No telemetry</p>
+          </div>
+        </div>
+        <p class="stage-caption wrap"><span>The Multifolio Rose as data: a table of 26,000 dots in ten colors, made by the app from its logo. <a href="data/rose-dots.csv" download>Download the table (CSV, 0.7 MB)</a></span> <button type="button" class="hero-switch" data-hero-switch hidden>Scatter</button></p>
+      </section>
+
+      <section class="who" aria-labelledby="who-title">
+        <div class="wrap">
+          <h2 class="visually-hidden" id="who-title">Who it is for</h2>
+          <ul class="who-grid">
+            <li>
+              <h3>Scientists and engineers</h3>
+              <p>Explore experiments, tests, simulations and recorded signals in linked charts, and take the result to a publication figure.</p>
+              <a class="link-arrow" href="#figures">Publication figures</a>
+            </li>
+            <li>
+              <h3>Analysts and accountants</h3>
+              <p>Build statements from a general ledger, and open the entries behind any amount.</p>
+              <a class="link-arrow" href="#finance">Accounting and finance</a>
+            </li>
+            <li>
+              <h3>Teams with protected data</h3>
+              <p>Work offline on a lab network or an air-gapped workstation: the app makes no network request unless you configure one.</p>
+              <a class="link-arrow" href="#local">Local and offline</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="workflow">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="num">01</p>
+            <h2>An analysis from start to finish</h2>
+            <p class="section-lead">The app as it ships, in 37 seconds: plot a designed experiment of 256 reaction runs, select the runs with the highest yield, and compare their settings with the rest.</p>
+          </header>
+          <figure class="video-frame frame" data-video>
+            <div class="video-box only-light">
+              <video controls muted playsinline loop preload="none" poster="./video/workflow-poster.webp" width="1920" height="1170" aria-describedby="workflow-steps">
+                <source src="./video/workflow.webm" type="video/webm" />
+                <source src="./video/workflow.mp4" type="video/mp4" />
+                <track kind="captions" src="./video/workflow.vtt" srclang="en" label="English" />
+              </video>
+              <button class="video-play" type="button" aria-label="Play the video" data-video-play hidden></button>
+            </div>
+            <div class="video-box only-dark">
+              <video controls muted playsinline loop preload="none" poster="./video/workflow-dark-poster.webp" width="1920" height="1170" aria-describedby="workflow-steps">
+                <source src="./video/workflow-dark.webm" type="video/webm" />
+                <source src="./video/workflow-dark.mp4" type="video/mp4" />
+                <track kind="captions" src="./video/workflow-dark.vtt" srclang="en" label="English" />
+              </video>
+              <button class="video-play" type="button" aria-label="Play the video" data-video-play hidden></button>
+            </div>
+            <figcaption>
+              <p class="video-full" data-video-full hidden><button class="btn btn-secondary btn-small" type="button">Open full screen</button> <span>The interface is small at this width. Full screen, with the phone turned sideways, shows it best.</span></p>
+              <ol class="video-steps" id="workflow-steps">
+                <li>Open a scatter of the runs from the dataset's New view menu.</li>
+                <li>Set the axes in the inspector: catalyst across, yield up.</li>
+                <li>Color the points by temperature, and size them by impurity.</li>
+                <li>Lasso the runs with the highest yield.</li>
+                <li>Open the selection as distribution plots, one per factor.</li>
+                <li>Compare the selected runs with the rest: they ran hotter and with more catalyst.</li>
+              </ol>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="linked">
+        <div class="wrap">
+          <div class="split-head">
+            <header class="section-head">
+              <p class="num">02</p>
+              <h2>Linked selection</h2>
+              <p>Select records in any chart or table, and every other view of that data marks the same records. Links carry the selection to related tables too, such as a summary and the records it was grouped from.</p>
+            </header>
+            <ul class="points">
+              <li>A selection covers all the filtered data, not only the points drawn on screen.</li>
+              <li>Annotate a selection, export it, save it as a table of its own, or open new views on it.</li>
+              <li>Every selection can be undone and redone.</li>
+            </ul>
+          </div>
+          <figure class="frame lit">
+            <a class="zoom only-light" href="images/app/linked-light.webp" data-zoom><img src="./images/app/linked-light.webp" alt="The app with three linked views of a fatigue test: a chart of stress amplitude against cycles to failure with one row of 25 points selected in blue, a Weibull plot where the same 25 points form one blue line among six, and under them a table of the six stress levels with the 300 MPa row outlined as linked." width="2000" height="1319" loading="lazy" /></a>
+            <a class="zoom only-dark" href="images/app/linked-dark.webp" data-zoom><img src="./images/app/linked-dark.webp" alt="The app with three linked views of a fatigue test: a chart of stress amplitude against cycles to failure with one row of 25 points selected in blue, a Weibull plot where the same 25 points form one blue line among six, and under them a table of the six stress levels with the 300 MPa row outlined as linked." width="2000" height="1319" loading="lazy" /></a>
+            <figcaption><p>A fatigue test of 150 steel specimens. The 25 tested at 300&nbsp;MPa are selected in the chart on the left; the Weibull plot marks the same 25, and the summary table below marks their stress level through its link to the specimens.</p></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="charts">
+        <div class="wrap feature-grid">
+          <div class="feature-copy">
+            <p class="num">03</p>
+            <h2>Charts and analysis</h2>
+            <p>Nineteen chart types, from scatter plots and pair matrices to waterfalls, treemaps, sankey diagrams and word clouds, all filter, select and link the same way. Regression, distributions, correlation and dimensionality reduction are built in.</p>
+            <ul class="points">
+              <li>Opens CSV, Excel and Parquet files, several at once.</li>
+              <li>Pivot tables, joins, group-by and formula columns, each linked to the table it came from.</li>
+              <li>Dashboards keep views side by side, live or frozen at one version of the data.</li>
+            </ul>
+          </div>
+          <figure class="frame lit">
+            <a class="zoom only-light" href="images/app/dashboard-light.webp" data-zoom><img src="./images/app/dashboard-light.webp" alt="A dashboard of four cards on a cash-flow simulation: a scatter of the lowest month-end cash against days sales outstanding with the breaching years selected, a bar chart of the breach rate by band, a table of the breach rate with a color scale from 0% to 66%, and a note that 1,876 of 10,000 simulated years need more than the credit line." width="1880" height="1304" loading="lazy" /></a>
+            <a class="zoom only-dark" href="images/app/dashboard-dark.webp" data-zoom><img src="./images/app/dashboard-dark.webp" alt="A dashboard of four cards on a cash-flow simulation: a scatter of the lowest month-end cash against days sales outstanding with the breaching years selected, a bar chart of the breach rate by band, a table of the breach rate with a color scale from 0% to 66%, and a note that 1,876 of 10,000 simulated years need more than the credit line." width="1880" height="1304" loading="lazy" /></a>
+            <figcaption><p>A dashboard on a cash-flow simulation: 10,000 simulated years of a distributor's cash, with the 1,876 that need more than its $2.0M credit line selected.</p></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="figures">
+        <div class="wrap">
+          <div class="feature-grid reverse">
+            <div class="feature-copy">
+              <p class="num">04</p>
+              <h2>Publication figures</h2>
+              <p>Send any chart to Figure Studio to set its size, fonts, axis titles, panels and annotations, apply a journal or slide preset, and export SVG, PDF or PNG.</p>
+              <p>The command line renders the same figure to the same file, byte for byte, so a figure in a paper can be made again.</p>
+              <pre class="code"><code>multifolio figure render \
+  --project study.multifolio \
+  --figure fig-1 \
+  --preset journal-single \
+  --out figure-1.pdf</code></pre>
+            </div>
+            <figure class="frame lit">
+              <a class="zoom only-light" href="images/app/figure-studio-light.webp" data-zoom><img src="./images/app/figure-studio-light.webp" alt="Figure Studio with a four-panel figure filling the window: a scatter of 10,000 points with a fitted line, titled with the fit's equation in typeset text, above a residual plot, a Q–Q plot and a histogram. At the left, the list of the figure's parts: each panel with its title, axes, layers and legend." width="1800" height="1000" loading="lazy" /></a>
+              <a class="zoom only-dark" href="images/app/figure-studio-dark.webp" data-zoom><img src="./images/app/figure-studio-dark.webp" alt="Figure Studio with a four-panel figure filling the window: a scatter of 10,000 points with a fitted line, titled with the fit's equation in typeset text, above a residual plot, a Q–Q plot and a histogram. At the left, the list of the figure's parts: each panel with its title, axes, layers and legend." width="1800" height="1000" loading="lazy" /></a>
+              <figcaption><p>Figure Studio, on the cash-flow simulation: each year's lowest cash against the days its customers take to pay, with the fit's diagnostics, beside the list of the figure's parts. The fit puts each extra day at about $95,900 less cash.</p></figcaption>
+            </figure>
+          </div>
+          <p class="gallery-lead" id="gallery">Four figures, each made in Figure Studio from a demo that ships with the app and drawn by <code>multifolio figure render</code>.</p>
+          <div class="figure-grid">
+            <figure class="frame span-2">
+              <a class="zoom only-light" href="images/figures/window-light.webp" data-zoom><img src="./images/figures/window-light.webp" alt="A six-by-six pair matrix of temperature, time, catalyst, pH, impurity and yield for 256 reaction runs. In every cell 34 runs are marked in crimson against the rest in gray, with dashed lines at 70% yield and 2% impurity; the marked runs sit at the hot end of the temperature range and the upper half of the catalyst range." width="2000" height="1300" loading="lazy" /></a>
+              <a class="zoom only-dark" href="images/figures/window-dark.webp" data-zoom><img src="./images/figures/window-dark.webp" alt="A six-by-six pair matrix of temperature, time, catalyst, pH, impurity and yield for 256 reaction runs. In every cell 34 runs are marked in crimson against the rest in gray, with dashed lines at 70% yield and 2% impurity; the marked runs sit at the hot end of the temperature range and the upper half of the catalyst range." width="2000" height="1300" loading="lazy" /></a>
+              <figcaption><p><strong>Experiment.</strong> A designed experiment of 256 reaction runs. 51 runs reach a 70% yield, and 34 of those stay within the 2% impurity limit: they ran at 80 to 98&nbsp;°C with 1.0 to 2.4&nbsp;mol% catalyst, and every run over the limit ran hotter than 89&nbsp;°C. A highlight layer marks the 34 in every cell of the pair matrix.</p></figcaption>
+            </figure>
+            <figure class="frame">
+              <a class="zoom only-light" href="images/figures/sn-light.webp" data-zoom><img src="./images/figures/sn-light.webp" alt="An S–N curve on log axes: stress amplitude from 200 to 450 MPa against cycles to failure for 150 specimens, a straight fitted line through the failures at 300 to 450 MPa, continued as a dashed line to 200 MPa, and triangles for the run-outs at ten million cycles, 23 of them at 200 MPa." width="1280" height="917" loading="lazy" /></a>
+              <a class="zoom only-dark" href="images/figures/sn-dark.webp" data-zoom><img src="./images/figures/sn-dark.webp" alt="An S–N curve on log axes: stress amplitude from 200 to 450 MPa against cycles to failure for 150 specimens, a straight fitted line through the failures at 300 to 450 MPa, continued as a dashed line to 200 MPa, and triangles for the run-outs at ten million cycles, 23 of them at 200 MPa." width="1280" height="917" loading="lazy" /></a>
+              <figcaption><p><strong>Measurement.</strong> A fatigue test of 150 steel specimens at six stress amplitudes. From 300 to 450&nbsp;MPa, life follows stress to the power −8.0: 10% less stress gives 2.3 times the life. At 200&nbsp;MPa, 23 of the 25 specimens were still intact at ten million cycles. The line is the app's regression of log life on log stress.</p></figcaption>
+            </figure>
+            <figure class="frame">
+              <a class="zoom only-light" href="images/figures/gap-light.webp" data-zoom><img src="./images/figures/gap-light.webp" alt="A histogram of the gap in 65,536 simulated assemblies, centered near 0.1 mm, gray between dashed limit lines at 0.02 and 0.20 mm and orange outside them, labeled 6.8% too tight and 3.2% too loose." width="1280" height="917" loading="lazy" /></a>
+              <a class="zoom only-dark" href="images/figures/gap-dark.webp" data-zoom><img src="./images/figures/gap-dark.webp" alt="A histogram of the gap in 65,536 simulated assemblies, centered near 0.1 mm, gray between dashed limit lines at 0.02 and 0.20 mm and orange outside them, labeled 6.8% too tight and 3.2% too loose." width="1280" height="917" loading="lazy" /></a>
+              <figcaption><p><strong>Simulation.</strong> 65,536 simulated assemblies of a five-part stack. One in ten (10.0%) misses the 0.02 to 0.20&nbsp;mm limits on the gap: 6.8% are too tight and 3.2% too loose. The histogram's bins start and end on the limits, which are drawn as reference lines.</p></figcaption>
+            </figure>
+            <figure class="frame span-2">
+              <a class="zoom only-light" href="images/figures/bridge-light.webp" data-zoom><img src="./images/figures/bridge-light.webp" alt="A waterfall drawn across, reading down like an income statement: revenue of $8,170,663, less cost of sales to a gross profit of $3,358,118, less six lines of operating expenses to an operating income of $890,145, less interest to a net income of $854,374." width="2000" height="767" loading="lazy" /></a>
+              <a class="zoom only-dark" href="images/figures/bridge-dark.webp" data-zoom><img src="./images/figures/bridge-dark.webp" alt="A waterfall drawn across, reading down like an income statement: revenue of $8,170,663, less cost of sales to a gross profit of $3,358,118, less six lines of operating expenses to an operating income of $890,145, less interest to a net income of $854,374." width="2000" height="767" loading="lazy" /></a>
+              <figcaption><p><strong>Accounts.</strong> A distributor's income statement for April to June 2026. Of $8.17&nbsp;million in revenue, cost of sales takes 59% and salaries and wages 20%; $0.85&nbsp;million, 10.5%, is left as net income. The waterfall is built from the statement's own lines.</p></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="series">
+        <div class="wrap feature-grid">
+          <div class="feature-copy">
+            <p class="num">05</p>
+            <h2>Time series and signals</h2>
+            <p>The series studio opens recordings and measurements as series: WAV files, NumPy arrays, and tables with one series per run. Read them as traces, overlays, small multiples, horizon charts, spectra and spectrograms, and design filters with their responses drawn as you type.</p>
+            <ul class="points">
+              <li>Detrending, smoothing, outlier removal, the envelope, resampling, wavelets, cross-correlation, coherence, the cepstrum and dynamic time warping.</li>
+              <li>Measure every series and add the features to its table, select windows by threshold, and mark events on tracks under the trace.</li>
+              <li>Each run's row is linked to its series: select runs in a chart, and their waveforms are shown.</li>
+              <li>Audio cleanup in the app: noise reduction from a learned noise profile (spectral gating, spectral subtraction or a Wiener gain), hum, DC and rumble removal, a noise gate, loudness measured and normalized to EBU R128, and click, crackle and clipping repair. Listen with a before-and-after switch, export WAV, and import FLAC, Ogg Vorbis and MP3.</li>
+            </ul>
+          </div>
+          <figure class="frame lit">
+            <a class="zoom only-light" href="images/app/series-light.webp" data-zoom><img src="./images/app/series-light.webp" alt="The series studio on a bearing test rig: at the left a chart of kurtosis against shaft speed for 200 runs, colored by fault class, with four outer-race runs selected; at the right the waveforms of those four runs, and under them their envelope spectrum, peaking on dashed lines that mark each run's defect frequency and its harmonics." width="2000" height="1223" loading="lazy" /></a>
+            <a class="zoom only-dark" href="images/app/series-dark.webp" data-zoom><img src="./images/app/series-dark.webp" alt="The series studio on a bearing test rig: at the left a chart of kurtosis against shaft speed for 200 runs, colored by fault class, with four outer-race runs selected; at the right the waveforms of those four runs, and under them their envelope spectrum, peaking on dashed lines that mark each run's defect frequency and its harmonics." width="2000" height="1223" loading="lazy" /></a>
+            <figcaption><p>A bearing test rig of 200 runs. The 4 most severe outer-race runs are selected in the chart of kurtosis against shaft speed; beside it are their waveforms, and their envelope spectrum peaks on each run's defect frequency, marked with its harmonics.</p></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="finance">
+        <div class="wrap">
+          <div class="split-head">
+            <header class="section-head">
+              <p class="num">06</p>
+              <h2>Accounting and finance</h2>
+              <p>Double-click any amount on a statement to see the ledger lines that add up to it. The finance studio builds the trial balance, income statement, balance sheet and cash flow from a general ledger and keeps them linked to it.</p>
+            </header>
+            <ul class="points">
+              <li>Imports bank statements (CSV, Excel, OFX and QFX) and general-ledger exports, and keeps money as exact decimals.</li>
+              <li>Receivables and payables aging, bank reconciliation, budget against actual and period-close checks.</li>
+              <li>Journal-entry tests, including Benford's law, with the reason for every flag.</li>
+            </ul>
+          </div>
+          <figure class="frame lit">
+            <a class="zoom only-light" href="images/app/finance-drill-light.webp" data-zoom><img src="./images/app/finance-drill-light.webp" alt="An income statement for April to June 2026 with May's operating expenses, $761,907.79, selected, a note that 174 ledger lines sum to that amount, and beside it those lines in a table with their dates, accounts and amounts." width="1800" height="1007" loading="lazy" /></a>
+            <a class="zoom only-dark" href="images/app/finance-drill-dark.webp" data-zoom><img src="./images/app/finance-drill-dark.webp" alt="An income statement for April to June 2026 with May's operating expenses, $761,907.79, selected, a note that 174 ledger lines sum to that amount, and beside it those lines in a table with their dates, accounts and amounts." width="1800" height="1007" loading="lazy" /></a>
+            <figcaption><p>A distributor's income statement. May's operating expenses, $761,907.79, opened to the 174 ledger lines that sum to it.</p></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="color">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="num">07</p>
+            <h2>Color maps from images</h2>
+            <p class="section-lead">Make a color map from your own photos or a logo: a palette, a ramp, a diverging map or a path drawn across a picture. The app checks each map for color-vision deficiency and grayscale before you save it, and a saved map works in every chart, table and figure.</p>
+          </header>
+          <div class="cmap-row">
+            <figure class="cmap-photo">
+              <img src="./images/photos/photo-p04.webp" alt="A photograph of rusted iron, flaking in orange, ochre and brown." width="920" height="614" loading="lazy" />
+              <img class="cmap-strip" src="./images/photos/map-p04.webp" alt="The map made from it: a strip from dark brown through orange to pale peach." width="640" height="30" loading="lazy" />
+              <figcaption><p><strong>Sequential.</strong> Dark brown through orange to pale peach. The app's checks pass it as perceptually uniform and safe in grayscale.</p></figcaption>
+            </figure>
+            <figure class="frame">
+              <a class="zoom only-light" href="images/photos/map-elevation-light.webp" data-zoom><img src="./images/photos/map-elevation-light.webp" alt="A field of elevation over a 20 by 15 km grid in the map's colors, from dark brown for the lowest ground to pale peach for one broad hill, with contour lines and a color bar from about 100 to 1,500 m." width="1134" height="775" loading="lazy" /></a>
+              <a class="zoom only-dark" href="images/photos/map-elevation-dark.webp" data-zoom><img src="./images/photos/map-elevation-dark.webp" alt="A field of elevation over a 20 by 15 km grid in the map's colors, from dark brown for the lowest ground to pale peach for one broad hill, with contour lines and a color bar from about 100 to 1,500 m." width="1134" height="775" loading="lazy" /></a>
+              <figcaption><p>The map on data: the elevation of a demo grid of land, 20 by 15&nbsp;km, from 91 to 1,524&nbsp;m, with contour lines.</p></figcaption>
+            </figure>
+          </div>
+          <div class="cmap-row reverse">
+            <figure class="cmap-photo">
+              <img src="./images/photos/photo-p24.webp" alt="A photograph of granite towers lit orange by a low sun under a slate-blue sky." width="920" height="614" loading="lazy" />
+              <img class="cmap-strip" src="./images/photos/map-p24.webp" alt="The map made from it: a strip from slate blue through a pale gray middle to burnt orange." width="640" height="30" loading="lazy" />
+              <figcaption><p><strong>Diverging.</strong> The sky's slate blue through a neutral middle to the rock's burnt orange.</p></figcaption>
+            </figure>
+            <figure class="frame">
+              <a class="zoom only-light" href="images/photos/map-anomaly-light.webp" data-zoom><img src="./images/photos/map-anomaly-light.webp" alt="A field of signed values over the same grid in the diverging map's colors: bands of slate blue below zero and burnt orange above it, pale gray where the value is near zero, with contour lines and a color bar from −2 to 2 m." width="1134" height="775" loading="lazy" /></a>
+              <a class="zoom only-dark" href="images/photos/map-anomaly-dark.webp" data-zoom><img src="./images/photos/map-anomaly-dark.webp" alt="A field of signed values over the same grid in the diverging map's colors: bands of slate blue below zero and burnt orange above it, pale gray where the value is near zero, with contour lines and a color bar from −2 to 2 m." width="1134" height="775" loading="lazy" /></a>
+              <figcaption><p>A diverging map on signed data: the same grid's elevation anomaly, from −2.0 to +2.1&nbsp;m, with the map's neutral middle on zero.</p></figcaption>
+            </figure>
+          </div>
+          <ul class="cmap-grid" aria-label="Three more maps">
+            <li>
+              <figure class="cmap-photo">
+                <img src="./images/photos/photo-p06.webp" alt="A photograph of pink and magenta dahlias blurred by motion against green leaves." width="720" height="480" loading="lazy" />
+                <img class="cmap-strip" src="./images/photos/map-p06.webp" alt="The map made from it: a strip from magenta through a pale gray middle to green." width="640" height="30" loading="lazy" />
+                <figcaption><p><strong>Diverging.</strong> The flowers' magenta through a neutral middle to the leaves' green.</p></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="cmap-photo">
+                <img src="./images/photos/photo-p56.webp" alt="A photograph blurred by motion: violet and white at the top over a field of yellow and green." width="720" height="480" loading="lazy" />
+                <img class="cmap-strip" src="./images/photos/map-p56.webp" alt="The map made from it: a strip from violet through a pale gray middle to olive green." width="640" height="30" loading="lazy" />
+                <figcaption><p><strong>Diverging.</strong> Violet through a neutral middle to olive green.</p></figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="cmap-photo">
+                <img src="./images/photos/photo-p60.webp" alt="A photograph of pale flowers and dark leaves blurred by motion." width="720" height="480" loading="lazy" />
+                <img class="cmap-strip" src="./images/photos/map-p60.webp" alt="The map made from it: a strip from near black through olive grays to a pale green-gray." width="640" height="30" loading="lazy" />
+                <figcaption><p><strong>Sequential.</strong> Near black through olive grays to a pale green-gray.</p></figcaption>
+              </figure>
+            </li>
+          </ul>
+          <p class="aside">The same import can turn an image into a table, one row per dot, as it did for <a href="#top">the Multifolio Rose at the top of this page</a>.</p>
+        </div>
+      </section>
+
+      <section class="section" id="demos">
+        <div class="wrap feature-grid reverse">
+          <div class="feature-copy">
+            <p class="num">08</p>
+            <h2>Demos and guides</h2>
+            <p>Eleven demos ship with the app, among them a designed experiment, a tolerance stack-up, a fatigue test, a bearing test rig, a noisy audio recording, a cash-flow simulation and a company's books.</p>
+            <p>Nine have a guide that walks through the analysis one step at a time: it explains the step, shows where to click, or does the step for you. Each demo builds from a fixed seed, so it starts from the same data every time.</p>
+            <p><a class="link-arrow" href="tour.html#demos">All eleven demos</a></p>
+          </div>
+          <figure class="frame lit">
+            <a class="zoom only-light" href="images/app/guide-light.webp" data-zoom><img src="./images/app/guide-light.webp" alt="A guide panel at step 7 of 16, Where the failures are, marked Done for you, with what the step changed and the Next and Show me how buttons, beside the chart it made: a scatter of gap against housing length for 65,536 assemblies, those outside the limits in orange." width="1800" height="1011" loading="lazy" /></a>
+            <a class="zoom only-dark" href="images/app/guide-dark.webp" data-zoom><img src="./images/app/guide-dark.webp" alt="A guide panel at step 7 of 16, Where the failures are, marked Done for you, with what the step changed and the Next and Show me how buttons, beside the chart it made: a scatter of gap against housing length for 65,536 assemblies, those outside the limits in orange." width="1800" height="1011" loading="lazy" /></a>
+            <figcaption><p>The tolerance stack-up guide at step 7 of 16, beside the chart it made: 65,536 simulated assemblies, those outside the gap's limits in orange.</p></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="local">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="num">09</p>
+            <h2>Local and reproducible</h2>
+            <p class="section-lead">Your data stays on your computer. Multifolio needs no account, sends no telemetry and makes no network request unless you configure one, so it works the same on a lab network or an air-gapped workstation.</p>
+          </header>
+          <div class="local-grid">
+            <ul class="tenets">
+              <li><h3>Local projects</h3><p>A project is a folder on your disk. It holds no executable content, and there is no cloud storage to sign in to.</p></li>
+              <li><h3>Free to use</h3><p>Multifolio is free to use on your own computers, for any lawful purpose, personal or commercial, under the Multifolio License 1.0. The source code is not published. You may use Multifolio at work and in a business, including for paid client work. You may not sell it, or offer it to others as a hosted service.</p></li>
+              <li><h3>Reproducible</h3><p>Demos build from fixed seeds, and a figure renders to the same file from the app, the command line and an AI agent.</p></li>
+              <li><h3>Fast</h3><p>The engine is tested against time limits: a 100,000-row CSV opens in under 1.5&nbsp;seconds, and a lasso over a million records resolves in under 50&nbsp;ms.</p></li>
+            </ul>
+            <div class="card facts">
+              <h3>For an IT review</h3>
+              <dl>
+                <div><dt>Network at runtime</dt><dd>None unless you configure it</dd></div>
+                <div><dt>Update checks</dt><dd>None</dd></div>
+                <div><dt>Fonts and icons</dt><dd>Bundled with the app</dd></div>
+                <div><dt>Python</dt><dd>Not required</dd></div>
+                <div><dt>Windows installer (.exe)</dt><dd>No administrator rights</dd></div>
+                <div><dt>Air-gapped use</dt><dd>Runs offline once installed</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="agents">
+        <div class="wrap feature-grid even">
+          <div class="feature-copy">
+            <p class="num">10</p>
+            <h2>Commands for scripts and agents</h2>
+            <p>Everything the interface does is a named command with checked parameters, so a script can repeat an analysis. The command line runs the same commands as the interface.</p>
+            <p>So can an AI agent, through the built-in MCP server (Model Context Protocol, the common way to give an AI assistant tools): it can open a project, filter, select, render a chart and read the image back.</p>
+            <p><a class="link-arrow" href="download.html#agents">Connect an agent</a></p>
+          </div>
+          <div class="card terminal">
+            <pre class="code"><code><span class="muted"># every command, with its parameters</span>
+multifolio commands
+
+<span class="muted"># run one command and save the project</span>
+multifolio run --cmd dataset.import \
+  --params @import.json \
+  --project study.multifolio --save
+
+<span class="muted"># share a running app with an agent</span>
+multifolio mcp --bridge</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-slim" id="next">
+        <div class="wrap">
+          <h2 class="section-title">Coming next</h2>
+          <p class="section-lead">Version 0.1.0 works with tables and with time series and signals; a picture comes in only as a source of color maps or as a table of dots. Planned next, in this order, each linked to tables like the rest:</p>
+          <ul class="chips" aria-label="Planned studios">
+            <li>Images and image models</li><li>Networks of nodes and edges</li><li>Modeling, with an optional Python worker</li><li>N-dimensional scientific arrays</li><li>Maps</li><li>A central service for teams</li>
+          </ul>
+          <p class="section-lead">Community extensions and optional paid online services are planned for later versions; the programs stay free.</p>
+        </div>
+      </section>
+
+      <section class="section section-slim" id="feedback">
+        <div class="wrap feedback-band">
+          <div>
+            <h2 class="section-title">Feedback</h2>
+            <p class="section-lead">Found a problem, missing a feature, or have a question? A short form builds a report you can read before anything is sent.</p>
+          </div>
+          <a class="btn btn-secondary btn-large" href="feedback.html">Give feedback</a>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="wrap closing-grid">
+          <div class="closing-copy">
+            <h2 id="closing-title">Almost ready to download</h2>
+            <p>Version 0.1.0 for Windows and Linux, with macOS coming: the downloads open on the download page soon. Then run <code>multifolio serve</code> to use the same app in a browser.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary btn-large" href="download.html" data-download-primary>Download</a>
+              <a class="btn btn-ghost btn-large" href="download.html#serve">Run it in a browser</a>
+            </div>
+          </div>
+          <img class="closing-mark" src="./images/mark-dark.svg" alt="" width="220" height="220" loading="lazy" />
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img class="brand-mark only-light" src="./images/mark-light.svg" alt="" width="28" height="28" />
+            <img class="brand-mark only-dark" src="./images/mark-dark.svg" alt="" width="28" height="28" />
+            <span class="brand-name">Multifolio</span>
+          </a>
+          <p>A desktop app for interactive data visualization and analysis: linked charts, statistics and publication figures for science, engineering and finance. Licensed under the Multifolio License 1.0.</p>
+        </div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="tour.html">Tour</a></li>
+            <li><a href="download.html">Download</a></li>
+            <li><a href="download.html#serve">In a browser</a></li>
+            <li><a href="download.html#cli">Command line</a></li>
+            <li><a href="download.html#agents">For agents (MCP)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            
+            <li><a href="feedback.html">Give feedback</a></li>
+            <li><a href="https://github.com/TannerHarms/multifolio-releases/issues/new?template=adopter.yml">Add your organization</a></li>
+            <li><a href="download.html#unsigned">Opening an unsigned installer</a></li>
+            <li><a href="download.html#checksums">Verifying a download</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>License</h2>
+          <ul>
+            <li><a href="LICENSE.txt">Multifolio License 1.0</a></li>
+            
+          </ul>
+          <p class="footer-note">Provided as is, without warranty. Check results before relying on them. See <a href="LICENSE.txt">LICENSE</a>.</p>
+        </div>
+      </div>
+      <div class="wrap footer-verse">
+        <button class="star" type="button" aria-expanded="false" aria-controls="star-verse" aria-label="Where the name comes from" data-star>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <path class="star-body" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 1.5C12.5 8.4 13.6 10.6 19.5 11.5C13.6 12.4 12.5 14.8 12 22.5C11.5 14.8 10.4 12.4 4.5 11.5C10.4 10.6 11.5 8.4 12 1.5Z" />
+            <path class="star-rays" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" d="M15.6 7.9L17.3 6.2M8.4 7.9L6.7 6.2M15.6 15.1L17.3 16.8M8.4 15.1L6.7 16.8" />
+          </svg>
+        </button>
+        <figure class="verse" id="star-verse" hidden>
+          <blockquote>
+            <p>Sightless, unless<br />The eyes reappear<br />As the perpetual star<br />Multifoliate rose<br />Of death's twilight kingdom<br />The hope only<br />Of empty men.</p>
+          </blockquote>
+          <figcaption>T. S. Eliot, <cite>The Hollow Men</cite> (1925), part IV. <a href="https://en.wikisource.org/wiki/The_Hollow_Men">Read the poem on Wikisource</a></figcaption>
+        </figure>
+      </div>
+      <div class="wrap footer-base">
+        <span>© 2026 Tanner Harms · Version 0.1.0 · Photographs by Tanner Harms</span>
+        <span>This site loads nothing from other servers.</span>
+      </div>
+    </footer>
+
+  </body>
 </html>

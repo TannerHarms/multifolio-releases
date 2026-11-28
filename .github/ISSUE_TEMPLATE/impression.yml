@@ -1,0 +1,73 @@
+# An issue form for the Multifolio website's feedback page, which opens this form with each
+# answer filled in by field id: keep the ids, labels and options as they are.
+name: General impression
+description: What it was like to use the app.
+title: "General impression: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include confidential data.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What did you use Multifolio for?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What is your impression?
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: How do you run Multifolio?
+      options:
+        - Desktop app
+        - Browser (multifolio serve)
+        - Command line
+        - AI agent (MCP)
+  - type: input
+    id: version
+    attributes:
+      label: Multifolio version
+      placeholder: "0.1.0"
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: Windows, macOS or Linux
+  - type: dropdown
+    id: field
+    attributes:
+      label: Field of work
+      options:
+        - Science
+        - Engineering
+        - Finance and accounting
+        - Other
+  - type: input
+    id: organization
+    attributes:
+      label: Organization (optional, may be shown publicly)
+  - type: dropdown
+    id: ease
+    attributes:
+      label: How easy was it to do what you came to do?
+      options:
+        - 1 (very hard)
+        - "2"
+        - "3"
+        - "4"
+        - 5 (very easy)
+  - type: dropdown
+    id: quote
+    attributes:
+      label: May the website quote this, with your name and GitHub account?
+      description: A quote links to this issue, so anyone can see it came from your own GitHub account. Nothing is quoted before the maintainer approves it.
+      options:
+        - "Yes"
+        - "No"

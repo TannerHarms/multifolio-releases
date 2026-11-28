@@ -1,0 +1,79 @@
+# An issue form for the Multifolio website's feedback page, which opens this form with each
+# answer filled in by field id: keep the ids, labels and options as they are.
+name: Problem
+description: Something does not work, or works differently than expected.
+title: "Problem: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include confidential data.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What were you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce it, and what you expected
+    validations:
+      required: false
+  - type: dropdown
+    id: impact
+    attributes:
+      label: How much does it matter?
+      options:
+        - Blocks my work
+        - Slows me down
+        - Would be nice
+  - type: dropdown
+    id: surface
+    attributes:
+      label: How do you run Multifolio?
+      options:
+        - Desktop app
+        - Browser (multifolio serve)
+        - Command line
+        - AI agent (MCP)
+  - type: input
+    id: version
+    attributes:
+      label: Multifolio version
+      placeholder: "0.1.0"
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: Windows, macOS or Linux
+  - type: dropdown
+    id: field
+    attributes:
+      label: Field of work
+      options:
+        - Science
+        - Engineering
+        - Finance and accounting
+        - Other
+  - type: input
+    id: organization
+    attributes:
+      label: Organization (optional, may be shown publicly)
+  - type: dropdown
+    id: ease
+    attributes:
+      label: How easy was it to do what you came to do?
+      options:
+        - 1 (very hard)
+        - "2"
+        - "3"
+        - "4"
+        - 5 (very easy)

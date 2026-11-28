@@ -1,0 +1,54 @@
+# Multifolio License
+
+Version 1.0, November 2026
+
+Copyright 2026 Tanner Harms. All rights reserved.
+
+This license covers the Multifolio programs: the desktop app, the `multifolio` command-line program, and the files installed with them (together, "the Software").
+
+## What you may do
+
+- Install and run the Software, free of charge, on computers you own or control.
+- Use it for any lawful purpose, personal or commercial, including inside a company, a school or a laboratory.
+- Make copies for backup, and copy the installers within your own organization so that others there can use the Software under this license.
+- Write, use and share your own scripts, projects and extensions that work with the Software through its documented commands and interfaces.
+
+## What you may not do
+
+- Sell, rent, lease or sublicense the Software, or offer it to others as a hosted or managed service.
+- Distribute the Software outside your own organization, or bundle it with another product, without written permission from the copyright holder.
+- Modify, decompile, disassemble or reverse engineer the Software, except where the law gives you that right regardless of this license.
+- Remove or change any copyright, license or trademark notice.
+- Use the Multifolio name or logo for a product or service of your own.
+
+## Your data
+
+Your projects, your data and your results are yours. The Software runs on your computer and sends nothing to the copyright holder.
+
+## Services and extensions
+
+Online services offered for use with the Software, if there are any, are optional and come with their own terms. Extensions made by other people belong to them and come with their own terms; the copyright holder is not responsible for them.
+
+## Components made by others
+
+The Software includes components made by others under their own licenses. Those licenses and their notices are shipped with the Software, and they apply to those components in place of this license. Where such a license requires that a component's source code be available, the notices say where to get it.
+
+## Ownership
+
+The Software is licensed, not sold. The copyright holder keeps every right this license does not grant.
+
+## No warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+## Limit of liability
+
+TO THE EXTENT THE LAW ALLOWS, THE COPYRIGHT HOLDER IS NOT LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL OR CONSEQUENTIAL DAMAGES, OR FOR LOST DATA OR LOST PROFITS, ARISING FROM THE SOFTWARE OR ITS USE. THE COPYRIGHT HOLDER'S TOTAL LIABILITY IS LIMITED TO THE AMOUNT YOU PAID FOR THE SOFTWARE.
+
+## When this license ends
+
+This license ends automatically if you break its terms. When it ends, stop using the Software and delete your copies. Your own data stays yours.
+
+## Later versions
+
+A later version of the Software may come with a later version of this license. The version that came with your copy applies to that copy.

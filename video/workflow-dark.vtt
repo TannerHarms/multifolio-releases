@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.930 --> 00:00:03.791
+Open a scatter of the 256 reaction runs.
+
+00:00:03.791 --> 00:00:09.582
+Set the axes: catalyst across, yield up.
+
+00:00:09.582 --> 00:00:17.348
+Color the points by temperature, through viridis.
+
+00:00:17.348 --> 00:00:21.445
+Size them by impurity.
+
+00:00:21.445 --> 00:00:26.619
+Lasso the runs with the highest yield.
+
+00:00:26.619 --> 00:00:31.882
+Open the selection as distribution plots.
+
+00:00:31.882 --> 00:00:38.041
+Compare the selected runs with the rest: they ran hotter, with more catalyst.

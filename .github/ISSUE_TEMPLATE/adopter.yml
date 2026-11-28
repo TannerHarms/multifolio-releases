@@ -1,0 +1,48 @@
+# An issue form: an organization that uses Multifolio asks to be listed as a user. The
+# maintainer approves each request and adds it to the list by hand. Linked from the website's
+# feedback page and footer.
+name: Add your organization
+description: Your organization uses Multifolio and may be listed as a user.
+title: "Adopter: "
+labels: ["adopter"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The maintainer adds your organization to the list of organizations that use Multifolio after reading this issue.
+  - type: input
+    id: organization
+    attributes:
+      label: Organization
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: Field of work
+      options:
+        - Science
+        - Engineering
+        - Finance and accounting
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: How do you use Multifolio?
+      description: One or two sentences, as they may appear in the list.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Public link (optional)
+      description: The organization's website, or a page that mentions its use of Multifolio.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Permission
+      options:
+        - label: I may list this organization publicly
+          required: true
