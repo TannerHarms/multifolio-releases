@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="multifolio-platforms" content="windows linux" />
-    <meta name="multifolio-release" content="pending" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <script>
@@ -15,7 +14,7 @@
         if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
       } catch (e) {}
       // The download page's "You have …" notice: its room before first paint, so nothing moves.
-      
+      if (/[?&]have=\d+\.\d+\.\d+/.test(location.search)) document.documentElement.dataset.haveRoom = "";
     </script>
     <!-- Without a script the footer's star cannot open its verse, so the verse is shown. -->
     <noscript><style>.verse[hidden]{display:block!important}.star{cursor:default}</style></noscript>
@@ -80,7 +79,7 @@
             <p class="section-lead">One engine runs behind all four, so a project behaves the same in each. Every action in the interface is a command that a script or an AI agent can run too.</p>
           </header>
           <div class="shell-grid">
-            <div class="card"><h3>Desktop</h3><p>A native app for Windows and Linux (built with Tauri), almost ready to download; macOS is coming.</p></div>
+            <div class="card"><h3>Desktop</h3><p>A native app for Windows and Linux (built with Tauri); macOS is coming.</p></div>
             <div class="card"><h3>Browser</h3><p><code>multifolio serve</code> runs the same interface in a browser, from your own computer or server.</p></div>
             <div class="card"><h3>Command line</h3><p><code>multifolio run</code>, <code>batch</code>, <code>demo</code>, <code>figure render</code> and <code>export</code> work without a window.</p></div>
             <div class="card"><h3>AI agents</h3><p><code>multifolio mcp</code> lets an agent run the same commands and look at the charts it makes (an MCP server).</p></div>
@@ -227,8 +226,8 @@
       <section class="closing" aria-labelledby="closing-title">
         <div class="wrap closing-grid">
           <div class="closing-copy">
-            <h2 id="closing-title">Almost ready to download</h2>
-            <p>Version 0.1.0 for Windows and Linux, with macOS coming: the downloads open on the download page soon. Then run <code>multifolio serve</code> to use the same app in a browser.</p>
+            <h2 id="closing-title">Download Multifolio</h2>
+            <p>For Windows and Linux, with macOS coming. Or run <code>multifolio serve</code> to use the same app in a browser.</p>
             <div class="cta-row">
               <a class="btn btn-primary btn-large" href="download.html" data-download-primary>Download</a>
               <a class="btn btn-ghost btn-large" href="download.html#serve">Run it in a browser</a>
@@ -262,7 +261,7 @@
         <div>
           <h2>Project</h2>
           <ul>
-            
+            <li><a href="https://github.com/TannerHarms/multifolio-releases/releases">All releases</a></li>
             <li><a href="feedback.html">Give feedback</a></li>
             <li><a href="https://github.com/TannerHarms/multifolio-releases/issues/new?template=adopter.yml">Add your organization</a></li>
             <li><a href="download.html#unsigned">Opening an unsigned installer</a></li>

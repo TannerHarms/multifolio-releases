@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="multifolio-platforms" content="windows linux" />
-    <meta name="multifolio-release" content="pending" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <script>
@@ -15,7 +14,7 @@
         if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
       } catch (e) {}
       // The download page's "You have …" notice: its room before first paint, so nothing moves.
-      
+      if (/[?&]have=\d+\.\d+\.\d+/.test(location.search)) document.documentElement.dataset.haveRoom = "";
     </script>
     <!-- Without a script the footer's star cannot open its verse, so the verse is shown. -->
     <noscript><style>.verse[hidden]{display:block!important}.star{cursor:default}</style></noscript>
@@ -226,7 +225,7 @@
         <div>
           <h2>Project</h2>
           <ul>
-            
+            <li><a href="https://github.com/TannerHarms/multifolio-releases/releases">All releases</a></li>
             <li><a href="feedback.html">Give feedback</a></li>
             <li><a href="https://github.com/TannerHarms/multifolio-releases/issues/new?template=adopter.yml">Add your organization</a></li>
             <li><a href="download.html#unsigned">Opening an unsigned installer</a></li>

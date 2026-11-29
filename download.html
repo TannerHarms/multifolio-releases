@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="multifolio-platforms" content="windows linux" />
-    <meta name="multifolio-release" content="pending" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <script>
@@ -15,25 +14,25 @@
         if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
       } catch (e) {}
       // The download page's "You have …" notice: its room before first paint, so nothing moves.
-      
+      if (/[?&]have=\d+\.\d+\.\d+/.test(location.search)) document.documentElement.dataset.haveRoom = "";
     </script>
     <!-- Without a script the footer's star cannot open its verse, so the verse is shown. -->
     <noscript><style>.verse[hidden]{display:block!important}.star{cursor:default}</style></noscript>
 
-    <title>Download Multifolio for Windows and Linux · Coming soon</title>
-    <meta name="description" content="Multifolio 0.1.0 for Windows and Linux is almost ready: the downloads open on this page soon; macOS is coming. Free to use, under the Multifolio License 1.0." />
+    <title>Download Multifolio for Windows and Linux</title>
+    <meta name="description" content="Download Multifolio 0.1.0 for Windows and Linux, or run it in your browser with multifolio serve; macOS is coming. Free to download, under the Multifolio License 1.0." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Multifolio" />
-    <meta property="og:title" content="Download Multifolio for Windows and Linux · Coming soon" />
-    <meta property="og:description" content="Multifolio 0.1.0 for Windows and Linux is almost ready: the downloads open on this page soon; macOS is coming. Free to use, under the Multifolio License 1.0." />
+    <meta property="og:title" content="Download Multifolio for Windows and Linux" />
+    <meta property="og:description" content="Download Multifolio 0.1.0 for Windows and Linux, or run it in your browser with multifolio serve; macOS is coming. Free to download, under the Multifolio License 1.0." />
     <meta property="og:url" content="https://multifoliodata.com/download.html" />
     <meta property="og:image" content="https://multifoliodata.com/images/social.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Multifolio with linked views of a fatigue test: a stress-life chart with one stress level selected, a Weibull plot and a table of the stress levels." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Download Multifolio for Windows and Linux · Coming soon" />
-    <meta name="twitter:description" content="Multifolio 0.1.0 for Windows and Linux is almost ready: the downloads open on this page soon; macOS is coming. Free to use, under the Multifolio License 1.0." />
+    <meta name="twitter:title" content="Download Multifolio for Windows and Linux" />
+    <meta name="twitter:description" content="Download Multifolio 0.1.0 for Windows and Linux, or run it in your browser with multifolio serve; macOS is coming. Free to download, under the Multifolio License 1.0." />
     <meta name="twitter:image" content="https://multifoliodata.com/images/social.jpg" />
     <meta name="twitter:image:alt" content="Multifolio with linked views of a fatigue test: a stress-life chart with one stress level selected, a Weibull plot and a table of the stress levels." />
     <script type="module" crossorigin src="./assets/main-BicYNBaf.js"></script>
@@ -66,7 +65,7 @@
           <div>
             <p class="eyebrow">Version 0.1.0</p>
             <h1>Download Multifolio</h1>
-            <p class="lead">Version 0.1.0 for Windows and Linux is almost ready. The downloads open on this page soon. macOS is coming.</p>
+            <p class="lead">For Windows and Linux, free to download. macOS is coming. Every file below comes from the project's <a href="https://github.com/TannerHarms/multifolio-releases/releases/tag/v0.1.0">releases page on GitHub</a>, and its checksum is listed further down.</p>
             <p class="detected" data-detected hidden></p>
           </div>
           <img class="band-mark" src="./images/mark-dark.svg" alt="" width="132" height="132" />
@@ -80,13 +79,13 @@
             <h2>Windows</h2>
             <p class="os-req">Windows 10 or later, x64.</p>
             <ul class="dl-list">
-<li class="dl-file is-pending">
-          <span class="dl-soon">Available soon</span>
-          <span class="dl-meta"><strong class="dl-label">Installer (.exe)</strong><span>Recommended. Installs for the current user; no administrator rights needed.</span></span>
+<li class="dl-file is-primary">
+          <a class="btn btn-primary" href="https://github.com/TannerHarms/multifolio-releases/releases/download/v0.1.0/Multifolio_0.1.0_x64-setup.exe">Installer (.exe)</a>
+          <span class="dl-meta"><code>Multifolio_0.1.0_x64-setup.exe</code><span>Recommended. Installs for the current user; no administrator rights needed.</span></span>
         </li>
-<li class="dl-file is-pending">
-          <span class="dl-soon">Available soon</span>
-          <span class="dl-meta"><strong class="dl-label">MSI package (.msi)</strong><span>For managed deployment, such as Group Policy.</span></span>
+<li class="dl-file">
+          <a class="btn btn-secondary" href="https://github.com/TannerHarms/multifolio-releases/releases/download/v0.1.0/Multifolio_0.1.0_x64_en-US.msi">MSI package (.msi)</a>
+          <span class="dl-meta"><code>Multifolio_0.1.0_x64_en-US.msi</code><span>For managed deployment, such as Group Policy.</span></span>
         </li>
             </ul>
           </article>
@@ -97,24 +96,25 @@
           <article class="card os-card" id="linux" data-os="linux">
             <h2>Linux</h2>
             <p class="os-req">x64. The desktop app needs WebKitGTK 4.1: Ubuntu 22.04, Debian 12, Fedora 36 or later.</p>
+            <p class="os-req">Built and started automatically on Ubuntu 22.04; not yet tried by a person on a desktop.</p>
             <ul class="dl-list">
-<li class="dl-file is-pending">
-          <span class="dl-soon">Available soon</span>
-          <span class="dl-meta"><strong class="dl-label">AppImage</strong><span>Recommended: runs without installing. Make it executable first; some systems also need the FUSE 2 library.</span></span>
+<li class="dl-file is-primary">
+          <a class="btn btn-primary" href="https://github.com/TannerHarms/multifolio-releases/releases/download/v0.1.0/Multifolio_0.1.0_amd64.AppImage">AppImage</a>
+          <span class="dl-meta"><code>Multifolio_0.1.0_amd64.AppImage</code><span>Recommended: runs without installing. Make it executable first; some systems also need the FUSE 2 library.</span></span>
         </li>
-<li class="dl-file is-pending">
-          <span class="dl-soon">Available soon</span>
-          <span class="dl-meta"><strong class="dl-label">Debian and Ubuntu (.deb)</strong><span>Ubuntu 22.04 or later, Debian 12 or later.</span></span>
+<li class="dl-file">
+          <a class="btn btn-secondary" href="https://github.com/TannerHarms/multifolio-releases/releases/download/v0.1.0/Multifolio_0.1.0_amd64.deb">Debian and Ubuntu (.deb)</a>
+          <span class="dl-meta"><code>Multifolio_0.1.0_amd64.deb</code><span>Ubuntu 22.04 or later, Debian 12 or later.</span></span>
         </li>
-<li class="dl-file is-pending">
-          <span class="dl-soon">Available soon</span>
-          <span class="dl-meta"><strong class="dl-label">Fedora and others (.rpm)</strong><span>Fedora 36 or later, and other RPM-based distributions with WebKitGTK 4.1.</span></span>
+<li class="dl-file">
+          <a class="btn btn-secondary" href="https://github.com/TannerHarms/multifolio-releases/releases/download/v0.1.0/Multifolio-0.1.0-1.x86_64.rpm">Fedora and others (.rpm)</a>
+          <span class="dl-meta"><code>Multifolio-0.1.0-1.x86_64.rpm</code><span>Fedora 36 or later, and other RPM-based distributions with WebKitGTK 4.1.</span></span>
         </li>
             </ul>
           </article>
         </div>
         <div class="wrap">
-          
+          <p class="small muted">Earlier versions, and every file of this one, are on the <a href="https://github.com/TannerHarms/multifolio-releases/releases">releases page</a>.</p>
           <p class="small muted">You may use Multifolio at work and in a business, including for paid client work. You may not sell it, or offer it to others as a hosted service. The terms are in the <a href="LICENSE.txt">license</a> (Multifolio License 1.0).</p>
           <p class="small muted">Multifolio is provided as is, without warranty of any kind, and its author is not liable for damages arising from its use (see the No warranty and Limit of liability sections of LICENSE). It is a tool for exploring and presenting data: check its results before you rely on them. It is not designed or tested for medical decisions, safety-critical systems or the control of equipment, or for financial, investment, tax or legal advice; the finance demos compute figures from your data and are not recommendations.</p>
         </div>
@@ -143,7 +143,12 @@
             
             <div class="card step-card">
               <h3>Linux</h3>
-              <p>No warning appears. Make the AppImage executable (in its file properties, or with <code>chmod +x</code> in a terminal) and open it, or install the .deb or .rpm package with your package manager.</p>
+              <p>No warning appears. Make the AppImage executable, or install a package:</p>
+              <pre class="code"><code>chmod +x Multifolio_0.1.0_amd64.AppImage
+./Multifolio_0.1.0_amd64.AppImage
+
+sudo apt install ./Multifolio_0.1.0_amd64.deb
+sudo dnf install ./Multifolio-0.1.0-1.x86_64.rpm</code></pre>
             </div>
           </div>
         </div>
@@ -153,7 +158,22 @@
         <div class="wrap narrow">
           <p class="num">02</p>
           <h2>Verifying a download</h2>
-          <p>The checksum of every file is published here with the files.</p>
+          <p>The SHA-256 of every file is listed below and in <a href="https://github.com/TannerHarms/multifolio-releases/releases/download/v0.1.0/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>, which is on the release. Compare the sum before you open a file:</p>
+          <pre class="code"><code><span class="muted"># Windows (PowerShell)</span>
+Get-FileHash .\Multifolio_0.1.0_x64-setup.exe -Algorithm SHA256
+<span class="muted"># Linux, every downloaded file at once</span>
+sha256sum --check --ignore-missing SHA256SUMS.txt</code></pre>
+          <div class="table-scroll">
+<table class="sums"><thead><tr><th>File</th><th>SHA-256</th></tr></thead><tbody>
+<tr><td><code>Multifolio_0.1.0_x64-setup.exe</code></td><td><code class="sum">393d8d914542d40ac9a87e4a576582329f130a09b432a4f6948c88b0e97309cc</code></td></tr>
+<tr><td><code>Multifolio_0.1.0_x64_en-US.msi</code></td><td><code class="sum">edd2f16c2a3974bd0d12ad10d717d6ff3d0ca4c5fdcc8fc2ea8f968318fa2e7c</code></td></tr>
+<tr><td><code>Multifolio_0.1.0_amd64.AppImage</code></td><td><code class="sum">983ed5075d2af77d6d80a2ecbe37449f74b3267d27b9e28b30d98522c1b21ff0</code></td></tr>
+<tr><td><code>Multifolio_0.1.0_amd64.deb</code></td><td><code class="sum">6c718872f6b33d6f78d51f1bdb95ab79f33218eb2422596b6c659a2b07ee1669</code></td></tr>
+<tr><td><code>Multifolio-0.1.0-1.x86_64.rpm</code></td><td><code class="sum">e524d25874d8b2cee5ea5c2f24dcdaa9d503d0e0919079427bc083597741ffc5</code></td></tr>
+<tr><td><code>multifolio-0.1.0-windows-x64.zip</code></td><td><code class="sum">3c7c9a126763818d89e9cca77b43e054595aea1269585ed88b9aaf904e151068</code></td></tr>
+<tr><td><code>multifolio-0.1.0-linux-x64.tar.gz</code></td><td><code class="sum">01db2b91296f2ce1a3390e4660a3e2749dc21ba753a3d5af424552f9ba4ed76f</code></td></tr>
+</tbody></table>
+          </div>
         </div>
       </section>
 
@@ -186,13 +206,13 @@ ssh -L 4317:127.0.0.1:4317 you@server</code></pre>
           <h2>Using the command line</h2>
           <p>One program, <code>multifolio</code>, does everything without a window: it imports files, filters, builds demos and renders figures, and it also runs <code>serve</code> and the server for AI agents.</p>
           <ul class="dl-list">
-<li class="dl-file is-pending">
-          <span class="dl-soon">Available soon</span>
-          <span class="dl-meta"><strong class="dl-label">Windows x64</strong></span>
+<li class="dl-file">
+          <a class="btn btn-secondary" href="https://github.com/TannerHarms/multifolio-releases/releases/download/v0.1.0/multifolio-0.1.0-windows-x64.zip">Windows x64</a>
+          <span class="dl-meta"><code>multifolio-0.1.0-windows-x64.zip</code></span>
         </li>
-<li class="dl-file is-pending">
-          <span class="dl-soon">Available soon</span>
-          <span class="dl-meta"><strong class="dl-label">Linux x64</strong><span>For distributions of 2022 and later (glibc 2.35).</span></span>
+<li class="dl-file">
+          <a class="btn btn-secondary" href="https://github.com/TannerHarms/multifolio-releases/releases/download/v0.1.0/multifolio-0.1.0-linux-x64.tar.gz">Linux x64</a>
+          <span class="dl-meta"><code>multifolio-0.1.0-linux-x64.tar.gz</code><span>For distributions of 2022 and later (glibc 2.35).</span></span>
         </li>
           </ul>
           
@@ -245,7 +265,7 @@ multifolio figure render --project cash_risk.multifolio --figure &lt;id&gt; --ou
         <div>
           <h2>Project</h2>
           <ul>
-            
+            <li><a href="https://github.com/TannerHarms/multifolio-releases/releases">All releases</a></li>
             <li><a href="feedback.html">Give feedback</a></li>
             <li><a href="https://github.com/TannerHarms/multifolio-releases/issues/new?template=adopter.yml">Add your organization</a></li>
             <li><a href="download.html#unsigned">Opening an unsigned installer</a></li>

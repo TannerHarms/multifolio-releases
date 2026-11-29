@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="multifolio-platforms" content="windows linux" />
-    <meta name="multifolio-release" content="pending" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <script>
@@ -15,7 +14,7 @@
         if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
       } catch (e) {}
       // The download page's "You have …" notice: its room before first paint, so nothing moves.
-      
+      if (/[?&]have=\d+\.\d+\.\d+/.test(location.search)) document.documentElement.dataset.haveRoom = "";
     </script>
     <!-- Without a script the footer's star cannot open its verse, so the verse is shown. -->
     <noscript><style>.verse[hidden]{display:block!important}.star{cursor:default}</style></noscript>
@@ -23,11 +22,11 @@
     <title>Multifolio: interactive data visualization and analysis</title>
     <!-- Without a script the hero's poster shows at once (src/stage.css holds it back where the dots may form). -->
     <noscript><style>.hero [data-hero-poster]{opacity:1!important;animation:none!important}</style></noscript>
-    <meta name="description" content="Multifolio is a free desktop app for interactive data visualization and analysis: linked charts, statistics and publication figures for experiments, simulations, measurements and accounts. It runs entirely on your own computer. Version 0.1.0 for Windows and Linux is almost ready to download; macOS is coming." />
+    <meta name="description" content="Multifolio is a free desktop app for interactive data visualization and analysis: linked charts, statistics and publication figures for experiments, simulations, measurements and accounts. It runs on Windows and Linux, entirely on your own computer; macOS is coming." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Multifolio" />
     <meta property="og:title" content="Multifolio: interactive data visualization and analysis" />
-    <meta property="og:description" content="Multifolio is a free desktop app for interactive data visualization and analysis: linked charts, statistics and publication figures for experiments, simulations, measurements and accounts. It runs entirely on your own computer. Version 0.1.0 for Windows and Linux is almost ready to download; macOS is coming." />
+    <meta property="og:description" content="Multifolio is a free desktop app for interactive data visualization and analysis: linked charts, statistics and publication figures for experiments, simulations, measurements and accounts. It runs on Windows and Linux, entirely on your own computer; macOS is coming." />
     <meta property="og:url" content="https://multifoliodata.com/" />
     <meta property="og:image" content="https://multifoliodata.com/images/social.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -35,7 +34,7 @@
     <meta property="og:image:alt" content="Multifolio with linked views of a fatigue test: a stress-life chart with one stress level selected, a Weibull plot and a table of the stress levels." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Multifolio: interactive data visualization and analysis" />
-    <meta name="twitter:description" content="Multifolio is a free desktop app for interactive data visualization and analysis: linked charts, statistics and publication figures for experiments, simulations, measurements and accounts. It runs entirely on your own computer. Version 0.1.0 for Windows and Linux is almost ready to download; macOS is coming." />
+    <meta name="twitter:description" content="Multifolio is a free desktop app for interactive data visualization and analysis: linked charts, statistics and publication figures for experiments, simulations, measurements and accounts. It runs on Windows and Linux, entirely on your own computer; macOS is coming." />
     <meta name="twitter:image" content="https://multifoliodata.com/images/social.jpg" />
     <meta name="twitter:image:alt" content="Multifolio with linked views of a fatigue test: a stress-life chart with one stress level selected, a Weibull plot and a table of the stress levels." />
     <script type="module" crossorigin src="./assets/main-BicYNBaf.js"></script>
@@ -70,14 +69,14 @@
         </div>
         <div class="wrap">
           <div class="hero-copy">
-            <p class="eyebrow">Version 0.1.0 for Windows and Linux · Almost ready</p>
+            <p class="eyebrow">Version 0.1.0 · Windows and Linux · macOS coming</p>
             <h1 data-lit>Professional data visualization, fully interactive</h1>
             <p class="lead">Multifolio is a free desktop app for data from experiments, simulations, measurements and accounts. Select records in one chart and every other chart marks them. Fit, compare and summarize what you find, then export it as a publication figure. Everything runs on your own computer.</p>
             <div class="cta-row">
               <a class="btn btn-primary btn-large" href="download.html" data-download-primary>Download</a>
               <a class="btn btn-ghost btn-large" href="#workflow">Watch the workflow</a>
             </div>
-            <p class="platforms">Free to use (Multifolio License 1.0) · No account · No telemetry</p>
+            <p class="platforms">Free to download (Multifolio License 1.0) · No account · No telemetry</p>
           </div>
         </div>
         <p class="stage-caption wrap"><span>The Multifolio Rose as data: a table of 26,000 dots in ten colors, made by the app from its logo. <a href="data/rose-dots.csv" download>Download the table (CSV, 0.7 MB)</a></span> <button type="button" class="hero-switch" data-hero-switch hidden>Scatter</button></p>
@@ -428,8 +427,8 @@ multifolio mcp --bridge</code></pre>
       <section class="closing" aria-labelledby="closing-title">
         <div class="wrap closing-grid">
           <div class="closing-copy">
-            <h2 id="closing-title">Almost ready to download</h2>
-            <p>Version 0.1.0 for Windows and Linux, with macOS coming: the downloads open on the download page soon. Then run <code>multifolio serve</code> to use the same app in a browser.</p>
+            <h2 id="closing-title">Download Multifolio</h2>
+            <p>For Windows and Linux, with macOS coming. Or run <code>multifolio serve</code> to use the same app in a browser.</p>
             <div class="cta-row">
               <a class="btn btn-primary btn-large" href="download.html" data-download-primary>Download</a>
               <a class="btn btn-ghost btn-large" href="download.html#serve">Run it in a browser</a>
@@ -463,7 +462,7 @@ multifolio mcp --bridge</code></pre>
         <div>
           <h2>Project</h2>
           <ul>
-            
+            <li><a href="https://github.com/TannerHarms/multifolio-releases/releases">All releases</a></li>
             <li><a href="feedback.html">Give feedback</a></li>
             <li><a href="https://github.com/TannerHarms/multifolio-releases/issues/new?template=adopter.yml">Add your organization</a></li>
             <li><a href="download.html#unsigned">Opening an unsigned installer</a></li>
